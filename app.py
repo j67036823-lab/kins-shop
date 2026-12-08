@@ -16,7 +16,8 @@ commandes = []
 
 # OPTION 1 : DESIGN BEAU + OPTION 2 : WHATSAPP
 PAGE_BOUTIQUE = """
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#000000">
 <style>
 body{font-family:Arial; margin:0; background:#f5f5f5}
 .header{background:#111; color:white; padding:20px; text-align:center}
@@ -62,7 +63,9 @@ PAGE_COMMANDE = """
 <button style="width:100%; background:green; color:white; padding:15px; border:none; border-radius:10px; font-size:18px">✅ Confirmer ma commande</button>
 </form>
 """
-
+@app.route('/manifest.json')
+def manifest():
+    return open('manifest.json').read(), 200, {'Content-Type': 'application/json'}
 @app.route("/")
 def accueil():
     return render_template_string(PAGE_BOUTIQUE, produits=produits, numero=NUMERO_WHATSAPP)
