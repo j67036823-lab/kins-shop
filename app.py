@@ -66,8 +66,6 @@ PAGE_COMMANDE = """
 @app.route('/manifest.json')
 def manifest():
     return {"name": "KINS-SHOP", "short_name": "KINS-SHOP", "description": "Boutique en ligne a Lome", "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#000000", "icons": [{"src": "https://cdn-icons-png.flaticon.com/512/3081/3081559.png", "sizes": "192x192", "type": "image/png"}, {"src": "https://cdn-icons-png.flaticon.com/512/3081/3081559.png", "sizes": "512x512", "type": "image/png"}]}
-
-    
 @app.route("/")
 def accueil():
     return render_template_string(PAGE_BOUTIQUE, produits=produits, numero=NUMERO_WHATSAPP)
